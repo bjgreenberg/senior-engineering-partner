@@ -101,7 +101,9 @@ for f in "${files[@]}"; do
   while IFS= read -r line; do
     # Strip the allowed-attribution substrings, then test the remainder for denylist tokens.
     stripped="$(printf '%s' "$line" | sed -E "s/${allow}//g")"
-    if printf '%s' "$stripped" | grep -qEi "$eff"; then
+    # Here-string, not a pipe: under `pipefail` a `cmd | grep -q` status can race (grep exits
+    # on its first match, the writer takes SIGPIPE, and the match reads as a failure).
+    if grep -qEi "$eff" <<<"$stripped"; then
       if [[ "$hits" -eq 0 ]]; then echo "LEAKAGE-GUARD: environment-specific identifiers found:" >&2; fi
       printf '  %s: %s\n' "$f" "$line" >&2
       hits=$((hits + 1))
