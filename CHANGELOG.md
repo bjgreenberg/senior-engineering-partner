@@ -17,6 +17,13 @@ internal-version specifics (private project names, hosts, and work history) are 
 omitted, and the universal core carries **zero** environment-specific detail — all of that lives
 in your own `references/my-environment.md`.
 
+## [1.32.1](https://github.com/bjgreenberg/senior-engineering-partner/compare/v1.32.0...v1.32.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **scripts:** read grep -q input from a here-string in leakage-guard ([#181](https://github.com/bjgreenberg/senior-engineering-partner/issues/181)) ([07b58db](https://github.com/bjgreenberg/senior-engineering-partner/commit/07b58dbf045b33a5ec06984e362cca19c7dafd37))
+
 ## [1.32.0](https://github.com/bjgreenberg/senior-engineering-partner/compare/v1.31.0...v1.32.0) (2026-11-06)
 
 The independent-verification release. Every lens the skill runs on a high-stakes diff reads
